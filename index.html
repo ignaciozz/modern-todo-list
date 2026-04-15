@@ -1,0 +1,52 @@
+<!--Definindo tipo de arquivo (HTML) e idioma-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!--Cabeçalho da página-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do, list</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+
+    <!--Favicon (adicionar)-->
+</head>
+
+<!--Corpo da página-->
+<body>
+    <!--Container principal da lista-->
+    <div class="container">
+        <h1>to do, list</h1>
+        <!--Container de preenchimento da lista-->
+        <div class="input-container">
+            <!--Input de entrada de tarefa-->
+            <input type="text" id="taskInput" placeholder="Digite sua tarefa...">
+            <!--Botão para adicionar tarefa-->
+            <button id="addBtn" title="Adicionar tarefa">
+                <i class="fas fa-plus"></i> New task
+            </button>
+        </div>
+        <!--Lista com tarefas adicionadas-->
+        <ul id="taskList"></ul>
+    </div>
+
+    <!--Controlador background-->
+    <div class="bg-control">
+        <button id="bgToggle" class="bg-bttn" title="Mudar fundo">
+            <i class="fa-solid fa-image"></i>
+        </button>
+
+        <!--Background Cycle-->
+        <div class="bg-control">
+            <button id="bgCycle" class="bg-btn" title="next background">
+                <i class="fa-solid fa-image"></i>
+            </button>
+    </div>
+
+</body>
+
+<script src="script.js"></script>
+
+</html>

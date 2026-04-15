@@ -1,0 +1,215 @@
+/* ========================================
+   1. RESET GERAL - ZERA ESTILOS PADRÃO
+   ======================================== */
+/* Seletor * = TODOS os elementos da página */
+* {
+    margin: 0;           /* Remove margem padrão */
+    padding: 0;          /* Remove padding padrão */
+    box-sizing: border-box;  /* Inclui padding/borda no tamanho total */
+}
+
+/* ========================================
+   2. FONTE PADRÃO DA PÁGINA (BODY)
+   ======================================== */
+body {
+    /* Define as fontes que a página vai usar (em ordem de preferência) */
+    font-family: "Outfit", "Montserrat", sans-serif;
+    
+    /* Flexbox = alinha tudo no centro da tela */
+    display: flex;
+    flex-direction: column;  /* Verticalmente */
+    align-items: center;     /* Horizontal: centro */
+    justify-content: center; /* Vertical: centro */
+    
+    /* Altura mínima = ocupa tela toda */
+    min-height: 100vh;
+    
+    /* Fundo com imagem + overlay escuro */
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+        url(background-mountain.jpg);
+    background-size: cover;     /* Imagem cobre toda tela */
+    background-position: center; /* Centraliza imagem */
+    background-attachment: fixed; /* Imagem "grudada" ao rolar */
+}
+
+/* ========================================
+   3. CONTAINER PRINCIPAL (CAIXA DA APP)
+   ======================================== */
+.container {
+    width: 90%;          /* 90% da tela (responsivo) */
+    max-width: 500px;    /* Máximo 500px */
+    padding: 40px;       /* Espaço interno */
+    
+    /* Efeito vidro fosco (glassmorphism) */
+    background: rgba(255, 255, 255, 0.01); /* Quase transparente */
+    backdrop-filter: blur(20px);           /* Desfoque do fundo */
+    border-radius: 20px;                   /* Bordas arredondadas */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* Sombra externa */
+    
+    text-align: center;  /* Centraliza textos */
+}
+
+/* ========================================
+   4. TÍTULO PRINCIPAL (H1)
+   ======================================== */
+h1 {
+    color: #F5F5F5;      /* Branco sujo */
+    font-size: 43px;     /* Tamanho da fonte */
+    font-weight: 300;    /* Leve (não negrito) */
+    letter-spacing: -0.5px; /* Letras mais juntas */
+    margin-bottom: 20px; /* Espaço embaixo */
+}
+
+/* ========================================
+   5. INPUT + BOTÃO (Flexbox horizontal)
+   ======================================== */
+.input-container {
+    display: flex;       /* Alinha input + botão na horizontal */
+    gap: 10px;           /* Espaço entre eles */
+    margin-bottom: 20px; /* Espaço embaixo */
+}
+
+/* Campo de texto onde digita a tarefa */
+input[type="text"] {
+    flex: 1;             /* Ocupa todo espaço disponível */
+    padding: 10px;       /* Espaço interno */
+    background-color: #1D1D20; /* Cinza escuro */
+    border: 1px solid #44444b; /* Borda sutil */
+    border-radius: 8px;  /* Cantos arredondados */
+    color: #F5F5F5;      /* Texto branco */
+    outline: none;       /* Remove borda do foco */
+    caret-color: #F5F5F5; /* Cor do cursor de digitação */
+    font-family: "Montserrat"; /* Fonte específica */
+}
+
+/* ========================================
+   6. BOTÕES (ADD e DELETE)
+   ======================================== */
+button {
+    padding: 10px 16px;  /* Espaço interno (vertical horizontal) */
+    border: none;        /* Sem borda */
+    background-color: #F5F5F5; /* Fundo branco */
+    border-radius: 8px;  /* Cantos arredondados */
+    color: #1D1D20;      /* Texto escuro */
+    cursor: pointer;     /* Ponteiro do mouse */
+    
+    /* Flexbox interno do botão */
+    display: inline-flex;
+    align-items: center; /* Centraliza ícone verticalmente */
+    gap: 6px;            /* Espaço entre texto/ícone */
+    
+    font-family: "Outfit", "Montserrat", sans-serif !important;
+    font-weight: 500;    /* Semibold */
+}
+
+button:hover {
+    background-color: #f5f5f5a1; /* Mais claro no hover */
+}
+
+/* Ícones dos botões (FontAwesome) */
+button i {
+    font-size: 14px;
+    width: 16px;
+    font-weight: 900;
+    color: #1D1D20;
+}
+
+/* ========================================
+   7. LISTA DE TAREFAS
+   ======================================== */
+ul {
+    list-style: none;    /* Remove bullets da lista */
+}
+
+/* CADA ITEM DA LISTA (li) */
+li {
+    color: #F5F5F5;           /* Texto branco */
+    padding: 10px;            /* Espaço interno */
+    margin-bottom: 5px;       /* Espaço entre itens */
+    background-color: #29292d3a; /* Cinza transparente */
+    border: 1px solid #3a3a40; /* Borda sutil */
+    border-radius: 8px;       /* Cantos arredondados */
+    
+    /* Flexbox: texto ESQUERDA | botão DIREITA */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;      /* Centraliza verticalmente */
+    
+    width: 100%;              /* Ocupa toda largura */
+    box-sizing: border-box;   /* Inclui padding na largura */
+    
+    /* Fonte das tarefas */
+    font-family: "Montserrat", "Outfit", sans-serif;
+    font-size: 14px;
+}
+
+/* TEXTO DA TAREFA (span.texto-tarefa) */
+#taskList li .texto-tarefa {
+    flex: 1;                  /* Ocupa espaço disponível */
+    max-width: 90%;           /* Corta texto aqui 👈 */
+    
+    /* TRUNCATE: corta com reticências (...) */
+    white-space: nowrap;      /* Não quebra linha */
+    overflow: hidden;         /* Esconde texto extra */
+    text-overflow: ellipsis;  /* Adiciona "..." */
+    
+    margin: 0;                /* Sem margem */
+    text-align: left;         /* Alinhado à esquerda */
+}
+
+/* BOTÃO DELETE (X) */
+.delete-btn {
+    flex-shrink: 0;          /* Não encolhe */
+    background: none;        /* Sem fundo */
+    border: none;
+    cursor: pointer;
+    background: transparent !important;       /* Remove background do botão X */
+    
+    /* Centraliza o ícone X */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+}
+
+.delete-btn i {
+    color: #f5f5f544;        /* X quase transparente */
+    font-size: 16px;
+    width: 16px;
+}
+
+.delete-btn i:hover {
+    color: #f5f5f5;          /* X branco no hover */
+}
+
+/* CONTROLADOR BACKGROUND */
+
+/* Container fixo no canto inferior direito */
+.bg-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;  /*Fica por cima de tudo */
+}
+
+/*Ícone foto flutuante */
+.bg-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);   /* Vidro fosco */
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;  /* Animação suave */
+}
+
+.bg-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
